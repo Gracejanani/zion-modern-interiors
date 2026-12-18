@@ -47,8 +47,58 @@ const catalog=[
 ['Pooja Room & Doors','Doors & Pooja Rooms','Custom pooja units and door solutions with thoughtful detailing for a dedicated home space.','https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85'],
 ['Bathroom Doors','Bathroom Interiors','Practical bathroom door choices selected for privacy, maintenance and the room design.','https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=1200&q=85']
 ];
-router.get('/',async(req,res,next)=>{try{const filter={};if(req.query.category)filter.category=req.query.category;let rows=await Project.find(filter).sort({featured:-1,createdAt:-1});if(!rows.length&&!req.query.category){rows=await Project.insertMany(catalog.map(([name,category,description,image])=>({name,category,description,image,sourceUrl:'https://www.aiswindows.com/solutions',featured:false})));}res.json(rows);}catch(e){next(e);}});
-router.post('/',async(req,res,next)=>{try{if(req.header('x-admin-key')!==process.env.ADMIN_API_KEY||!process.env.ADMIN_API_KEY)return res.status(401).json({message:'Admin authentication required'});const row=await Project.create(req.body);res.status(201).json(row);}catch(e){next(e);}});
-router.put('/:id',async(req,res,next)=>{try{if(req.header('x-admin-key')!==process.env.ADMIN_API_KEY||!process.env.ADMIN_API_KEY)return res.status(401).json({message:'Admin authentication required'});const row=await Project.findByIdAndUpdate(req.params.id,req.body,{new:true,runValidators:true});if(!row)return res.status(404).json({message:'Product not found'});res.json(row);}catch(e){next(e);}});
-router.delete('/:id',async(req,res,next)=>{try{if(req.header('x-admin-key')!==process.env.ADMIN_API_KEY||!process.env.ADMIN_API_KEY)return res.status(401).json({message:'Admin authentication required'});const row=await Project.findByIdAndDelete(req.params.id);if(!row)return res.status(404).json({message:'Product not found'});res.json({message:'Product deleted'});}catch(e){next(e);}});
+
+const toClient = row => ({ ...row, _id: row.id, sourceUrl: row.source_url, createdAt: row.created_at, updatedAt: row.updated_at });
+const toDatabase = body => ({
+  name: body.name, category: body.category, description: body.description,
+  image: body.image || '', gallery: body.gallery || [], features: body.features || [],
+  specifications: body.specifications || {}, source_url: body.sourceUrl || 'https://www.aiswindows.com/solutions',
+  featured: Boolean(body.featured), updated_at: new Date().toISOString()
+});
+router.get('/', async (req, res, next) => {
+  try {
+    let query = supabase.from('products').select('*').order('featured', { ascending: false }).order('created_at', { ascending: false });
+    if (req.query.category) query = query.eq('category', req.query.category);
+    let { data, error } = await query;
+    if (error) throw error;
+    if ((!data || !data.length) && !req.query.category) {
+      const seedRows = catalog.map(([name, category, description, image]) => ({
+        name, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+        category, description, image, source_url: 'https://www.aiswindows.com/solutions', featured: false
+      }));
+      const seeded = await supabase.from('products').insert(seedRows).select('*');
+      if (seeded.error) throw seeded.error;
+      data = seeded.data;
+    }
+    res.json((data || []).map(toClient));
+  } catch (e) { next(e); }
+});
+router.post('/', async (req, res, next) => {
+  try {
+    if (!process.env.ADMIN_API_KEY || req.header('x-admin-key') !== process.env.ADMIN_API_KEY) return res.status(401).json({ message: 'Admin authentication required' });
+    const payload = toDatabase(req.body);
+    payload.slug = req.body.slug || payload.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const { data, error } = await supabase.from('products').insert(payload).select('*').single();
+    if (error) throw error;
+    res.status(201).json(toClient(data));
+  } catch (e) { next(e); }
+});
+router.put('/:id', async (req, res, next) => {
+  try {
+    if (!process.env.ADMIN_API_KEY || req.header('x-admin-key') !== process.env.ADMIN_API_KEY) return res.status(401).json({ message: 'Admin authentication required' });
+    const { data, error } = await supabase.from('products').update(toDatabase(req.body)).eq('id', req.params.id).select('*').maybeSingle();
+    if (error) throw error;
+    if (!data) return res.status(404).json({ message: 'Product not found' });
+    res.json(toClient(data));
+  } catch (e) { next(e); }
+});
+router.delete('/:id', async (req, res, next) => {
+  try {
+    if (!process.env.ADMIN_API_KEY || req.header('x-admin-key') !== process.env.ADMIN_API_KEY) return res.status(401).json({ message: 'Admin authentication required' });
+    const { data, error } = await supabase.from('products').delete().eq('id', req.params.id).select('id').maybeSingle();
+    if (error) throw error;
+    if (!data) return res.status(404).json({ message: 'Product not found' });
+    res.json({ message: 'Product deleted' });
+  } catch (e) { next(e); }
+});
 export default router;
