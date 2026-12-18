@@ -4,10 +4,14 @@
   "installCommand": "npm install --prefix client && npm install --prefix server",
   "functions": {
     "api/**/*.js": {
-      "maxDuration": 15
+      "maxDuration": 30
     }
   },
   "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/$1"
+    },
     {
       "source": "/products",
       "destination": "/index.html"
