@@ -3,15 +3,14 @@
   "outputDirectory": "client/dist",
   "installCommand": "npm install --prefix client && npm install --prefix server",
   "functions": {
+    "api/*.js": {
+      "maxDuration": 30
+    },
     "api/**/*.js": {
       "maxDuration": 30
     }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
-    },
     {
       "source": "/products",
       "destination": "/index.html"
