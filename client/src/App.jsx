@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {BrowserRouter,Routes,Route,Link,useParams,useNavigate} from 'react-router-dom';
+import {BrowserRouter,Routes,Route,Link,useParams,useNavigate,useLocation} from 'react-router-dom';
 import {ArrowRight,ArrowUpRight,Menu,X,Phone,Mail,MapPin,ChevronDown,ShieldCheck,PanelsTopLeft,Home,CheckCircle2,Plus,Trash2,Edit3,LogOut,LayoutDashboard,Package,MessageSquare,Search,Sun,Moon,Copy,ArrowUp,Eye,EyeOff,Check,AlertCircle} from 'lucide-react';
 const API=import.meta.env.VITE_API_URL||'/api';
 const demo=[
