@@ -50,7 +50,7 @@ const catalog=[
 
 const toClient = row => ({ ...row, _id: row.id, sourceUrl: row.source_url, createdAt: row.created_at, updatedAt: row.updated_at });
 const toDatabase = body => ({
-  name: body.name, category: body.category, description: body.description,
+  name: body.name, slug: body.slug || body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), category: body.category, description: body.description,
   image: body.image || '', gallery: body.gallery || [], features: body.features || [],
   specifications: body.specifications || {}, source_url: body.sourceUrl || 'https://www.aiswindows.com/solutions',
   featured: Boolean(body.featured), updated_at: new Date().toISOString()
