@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import Project from '../models/Project.js';
+import { supabase } from '../lib/supabase.js';
 const router=Router();
 const catalog=[
 ['uPVC Lift and Slide Doors','uPVC Doors','Large-format doors with a lift-assisted sliding action, designed for wide openings and smooth indoor-outdoor access.','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85'],
