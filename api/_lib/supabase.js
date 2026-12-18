@@ -1,0 +1,81 @@
+const getConfig = () => ({
+  url: (process.env.SUPABASE_URL || '').replace(/\/$/, ''),
+  key: process.env.SUPABASE_SECRET_KEY || ''
+});
+
+export function json(res, status, payload) {
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(status).json(payload);
+}
+
+export function adminAuthorized(req) {
+  const key = process.env.ADMIN_API_KEY;
+  return Boolean(key && req.headers['x-admin-key'] === key);
+}
+
+export async function dbRequest(table, { method = 'GET', query = '', body, prefer } = {}) {
+  const { url, key } = getConfig();
+  if (!url || !key) {
+    const error = new Error('Server database configuration is missing SUPABASE_URL or SUPABASE_SECRET_KEY.');
+    error.status = 503;
+    throw error;
+  }
+  const response = await fetch(`${url}/rest/v1/${table}${query ? `?${query}` : ''}`, {
+    method,
+    headers: {
+      apikey: key,
+      Authorization: `Bearer ${key}`,
+      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...(prefer ? { Prefer: prefer } : {})
+    },
+    ...(body !== undefined ? { body: JSON.stringify(body) } : {})
+  });
+  const text = await response.text();
+  let data = null;
+  try { data = text ? JSON.parse(text) : null; } catch { data = text; }
+  if (!response.ok) {
+    const message = typeof data === 'object' && data?.message ? data.message : `Supabase request failed (HTTP ${response.status}).`;
+    const error = new Error(message);
+    error.status = response.status === 404 ? 503 : response.status;
+    error.code = data?.code;
+    throw error;
+  }
+  return data;
+}
+
+export function toClient(row) {
+  return { ...row, _id: row.id, sourceUrl: row.source_url, createdAt: row.created_at, updatedAt: row.updated_at };
+}
+
+export function toDatabase(body) {
+  const name = String(body?.name || '').trim();
+  if (!name) {
+    const error = new Error('Product name is required.');
+    error.status = 400;
+    throw error;
+  }
+  return {
+    name,
+    slug: String(body.slug || name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')),
+    category: String(body.category || 'Other'),
+    description: String(body.description || ''),
+    image: String(body.image || ''),
+    gallery: Array.isArray(body.gallery) ? body.gallery : [],
+    features: Array.isArray(body.features) ? body.features : [],
+    specifications: body.specifications && typeof body.specifications === 'object' ? body.specifications : {},
+    source_url: String(body.sourceUrl || 'https://www.aiswindows.com/solutions'),
+    featured: Boolean(body.featured),
+    updated_at: new Date().toISOString()
+  };
+}
+
+export function handleError(res, error) {
+  console.error('ZION API error:', error.message);
+  return json(res, error.status || 500, {
+    message: error.status === 503
+      ? 'Database is not ready. Check Supabase project URL, secret key, and run supabase/schema.sql.'
+      : error.message || 'Unexpected server error.',
+    code: error.code || undefined
+  });
+}
