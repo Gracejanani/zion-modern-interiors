@@ -1,0 +1,1 @@
+#root{animation:site-enter .45s ease both}@keyframes site-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}.product-image img{animation:img-reveal .6s ease both}@keyframes img-reveal{from{opacity:.55;transform:scale(1.025)}to{opacity:1;transform:scale(1)}}.primary-btn:active,.nav-button:active{transform:scale(.98)}
