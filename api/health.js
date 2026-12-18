@@ -5,7 +5,7 @@ export default async function handler(_req, res) {
     return res.status(503).json({ status: 'error', service: 'Zion Modern Interiors API', database: 'not_configured' });
   }
   try {
-    const response = await fetch(`${url.replace(/\\/$/, '')}/rest/v1/products?select=id&limit=1`, {
+    const response = await fetch(`${url.replace(/\/$/, '')}/rest/v1/products?select=id&limit=1`, {
       headers: { apikey: secretKey, Authorization: `Bearer ${secretKey}` }
     });
     if (!response.ok) throw new Error(`Supabase returned HTTP ${response.status}`);
