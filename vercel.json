@@ -9,7 +9,15 @@
   },
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/products",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/products/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/admin",
       "destination": "/index.html"
     }
   ]
