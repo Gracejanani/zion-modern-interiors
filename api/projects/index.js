@@ -1,3 +1,4 @@
+import { catalog } from '../_lib/catalog.js';
 import { dbRequest, json, adminAuthorized, toClient, toDatabase, handleError } from '../_lib/supabase.js';
 
 export default async function handler(req, res) {
@@ -5,7 +6,22 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       const params = new URLSearchParams({ select: '*', order: 'featured.desc,created_at.desc' });
       if (req.query?.category) params.set('category', `eq.${req.query.category}`);
-      const rows = await dbRequest('products', { query: params.toString() });
+      let rows = await dbRequest('products', { query: params.toString() });
+      if ((!rows || rows.length === 0) && !req.query?.category) {
+        const seedRows = catalog.map(([name, category, description, image]) => ({
+          name,
+          slug: name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''),
+          category,
+          description,
+          image,
+          gallery: [],
+          features: [],
+          specifications: {},
+          source_url: 'https://www.aiswindows.com/solutions',
+          featured: false
+        }));
+        rows = await dbRequest('products', { method: 'POST', body: seedRows, prefer: 'return=representation' });
+      }
       return json(res, 200, (rows || []).map(toClient));
     }
     if (req.method === 'POST') {
