@@ -1,6 +1,7 @@
 const getConfig = () => ({
   url: (process.env.SUPABASE_URL || '').replace(/\/$/, ''),
-  key: process.env.SUPABASE_SECRET_KEY || ''
+  key: process.env.SUPABASE_SECRET_KEY || '',
+  publicKey: process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY || ''
 });
 
 export function json(res, status, payload) {
@@ -9,9 +10,24 @@ export function json(res, status, payload) {
   return res.status(status).json(payload);
 }
 
-export function adminAuthorized(req) {
-  const key = process.env.ADMIN_API_KEY;
-  return Boolean(key && req.headers['x-admin-key'] === key);
+export async function adminAuthorized(req) {
+  const { url, key, publicKey } = getConfig();
+  const token = String(req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+  if (!url || !key || !publicKey || !token) return false;
+  try {
+    const authResponse = await fetch(`${url}/auth/v1/user`, {
+      headers: { apikey: publicKey, Authorization: `Bearer ${token}` }
+    });
+    if (!authResponse.ok) return false;
+    const user = await authResponse.json();
+    if (!user?.id) return false;
+    const admins = await dbRequest('admin_users', {
+      query: `select=user_id&user_id=eq.${encodeURIComponent(user.id)}&limit=1`
+    });
+    return Array.isArray(admins) && admins.length === 1;
+  } catch {
+    return false;
+  }
 }
 
 export async function dbRequest(table, { method = 'GET', query = '', body, prefer } = {}) {
@@ -61,6 +77,7 @@ export function toDatabase(body) {
     category: String(body.category || 'Other'),
     description: String(body.description || ''),
     image: String(body.image || ''),
+    video_url: String(body.video_url || ''),
     gallery: Array.isArray(body.gallery) ? body.gallery : [],
     features: Array.isArray(body.features) ? body.features : [],
     specifications: body.specifications && typeof body.specifications === 'object' ? body.specifications : {},
