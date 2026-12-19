@@ -305,3 +305,31 @@ body.dark-mode .page-hero,body.dark-mode .detail-hero,body.dark-mode .detail-inf
 body.dark-mode .page-hero em,body.dark-mode .detail-hero em,body.dark-mode .detail-info em{color:#087bb5!important}
 body.dark-mode .detail-hero .primary-btn,body.dark-mode .detail-cta .primary-btn{color:#fff!important}
 @media(max-width:650px){.product-detail-actions{display:grid;grid-template-columns:1fr;gap:10px}.product-detail-actions>*{width:100%;justify-content:center}.media-upload-field{grid-column:1/-1}}
+
+
+/* Consistent brochure CTA colours in both appearance modes */
+.brochure-single{
+  background:linear-gradient(115deg,#e6f5ff 0%,#cceaff 100%)!important;
+  color:#08265c!important;
+  border:1px solid #8dc9ee!important;
+  box-shadow:0 5px 16px rgba(8,38,92,.10)!important;
+  font-weight:800!important;
+  transition:transform .2s ease,box-shadow .2s ease,background .2s ease!important;
+}
+.brochure-single :is(svg,span){color:inherit!important}
+.brochure-single:hover{
+  background:linear-gradient(115deg,#cceaff 0%,#a9dcfb 100%)!important;
+  color:#061d43!important;
+  box-shadow:0 8px 22px rgba(8,89,150,.18)!important;
+  transform:translateY(-1px);
+}
+body.dark-mode .brochure-single{
+  background:linear-gradient(115deg,#0879bd 0%,#12a9df 100%)!important;
+  color:#fff!important;border:1px solid #48c5f1!important;
+  box-shadow:0 5px 18px rgba(0,0,0,.16)!important;
+}
+body.dark-mode .brochure-single :is(svg,span){color:#fff!important}
+body.dark-mode .brochure-single:hover{
+  background:linear-gradient(115deg,#0666a8 0%,#078fca 100%)!important;
+  color:#fff!important;box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
