@@ -78,6 +78,8 @@ export function toDatabase(body) {
     description: String(body.description || ''),
     image: String(body.image || ''),
     video_url: String(body.video_url || ''),
+    before_image: String(body.before_image || ''),
+    after_image: String(body.after_image || ''),
     gallery: Array.isArray(body.gallery) ? body.gallery : [],
     features: Array.isArray(body.features) ? body.features : [],
     specifications: body.specifications && typeof body.specifications === 'object' ? body.specifications : {},
