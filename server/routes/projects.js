@@ -1,5 +1,5 @@
 import {Router} from 'express';
-import { supabase } from '../lib/supabase.js';
+import { supabase, adminAuthorized } from '../lib/supabase.js';
 const router=Router();
 const catalog=[
 ['uPVC Lift and Slide Doors','uPVC Doors','Large-format doors with a lift-assisted sliding action, designed for wide openings and smooth indoor-outdoor access.','https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85'],
@@ -51,8 +51,8 @@ const catalog=[
 const toClient = row => ({ ...row, _id: row.id, sourceUrl: row.source_url, createdAt: row.created_at, updatedAt: row.updated_at });
 const toDatabase = body => ({
   name: body.name, slug: body.slug || body.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''), category: body.category, description: body.description,
-  image: body.image || '', gallery: body.gallery || [], features: body.features || [],
-  specifications: body.specifications || {}, source_url: body.sourceUrl || 'https://www.aiswindows.com/solutions',
+  image: body.image || '', video_url: body.video_url || '', before_image: body.before_image || '', after_image: body.after_image || '', gallery: body.gallery || [], features: body.features || [],
+  specifications: body.specifications || {}, source_url: body.sourceUrl || '',
   featured: Boolean(body.featured), updated_at: new Date().toISOString()
 });
 router.get('/', async (req, res, next) => {
@@ -75,7 +75,7 @@ router.get('/', async (req, res, next) => {
 });
 router.post('/', async (req, res, next) => {
   try {
-    if (!process.env.ADMIN_API_KEY || req.header('x-admin-key') !== process.env.ADMIN_API_KEY) return res.status(401).json({ message: 'Admin authentication required' });
+    if (!(await adminAuthorized(req))) return res.status(401).json({ message: 'Admin authentication required' });
     const payload = toDatabase(req.body);
     payload.slug = req.body.slug || payload.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const { data, error } = await supabase.from('products').insert(payload).select('*').single();
