@@ -252,3 +252,15 @@ body.dark-mode .form-error{background:#fff0f0!important;color:#a52c36!important}
   .service-shortcuts a{padding:11px 9px!important;font-size:10px!important}
   .mobile-contact-bar a{font-size:9px!important;padding:5px!important}
 }
+
+
+/* Product brochure download actions */
+.brochure-toolbar{display:flex;align-items:center;justify-content:space-between;gap:22px;margin:0 0 26px;padding:22px 24px;border:1px solid #d6e8f5;border-radius:18px;background:linear-gradient(110deg,#fff,#edf7ff);box-shadow:0 10px 28px #0826530b}
+.brochure-toolbar p{margin:5px 0 0;color:#526b88;font-size:14px;line-height:1.5}
+.brochure-toolbar .primary-btn,.brochure-single{display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;min-height:46px;border-radius:999px}
+.brochure-single{margin-bottom:22px;padding:12px 22px;background:#e6f4ff;color:#082653;border:1px solid #c8e2f3}
+body.dark-mode .brochure-toolbar{background:linear-gradient(110deg,#fff,#edf7ff)!important;border-color:#d6e8f5!important}
+body.dark-mode .brochure-toolbar p{color:#526b88!important}
+body.dark-mode .brochure-single{background:#e6f4ff!important;color:#082653!important;border-color:#c8e2f3!important}
+@media(max-width:650px){.brochure-toolbar{align-items:stretch;flex-direction:column;padding:18px;gap:14px}.brochure-toolbar .primary-btn{width:100%;white-space:normal}.brochure-single{width:100%;white-space:normal}}
+@media print{.brochure-toolbar,.brochure-single{display:none!important}}
