@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#08265c"/><stop offset="1" stop-color="#087fca"/></linearGradient></defs>
+<rect width="64" height="64" rx="15" fill="#fff"/>
+<path d="M7 27 31 8l25 19" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M13 25v27h38V25M21 52V35h22v17" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M23 39h18M23 45h18" stroke="#10a9df" stroke-width="2.5" stroke-linecap="round"/>
+<text x="32" y="61" font-family="Arial,sans-serif" font-size="7" font-weight="800" text-anchor="middle" fill="#08265c">ZION</text>
+</svg>
