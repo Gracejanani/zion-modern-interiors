@@ -264,3 +264,44 @@ body.dark-mode .brochure-toolbar p{color:#526b88!important}
 body.dark-mode .brochure-single{background:#e6f4ff!important;color:#082653!important;border-color:#c8e2f3!important}
 @media(max-width:650px){.brochure-toolbar{align-items:stretch;flex-direction:column;padding:18px;gap:14px}.brochure-toolbar .primary-btn{width:100%;white-space:normal}.brochure-single{width:100%;white-space:normal}}
 @media print{.brochure-toolbar,.brochure-single{display:none!important}}
+
+
+/* Final ZION brand, contrast and uploaded-media controls */
+.brand img,.site-header .brand img,.footer .brand img,.admin-side .brand img,.admin-login>form>img{
+  object-fit:contain!important;filter:none!important;
+}
+body.dark-mode .footer .brand img{filter:brightness(0) invert(1)!important}
+.product-detail-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:22px}
+.product-detail-actions .primary-btn,.product-detail-actions .brochure-single{margin:0;min-height:48px;border-radius:999px}
+.product-detail-actions .brochure-single{padding:12px 20px}
+.media-upload-field{display:flex;flex-direction:column;gap:9px;min-width:0}
+.media-upload-field input[type=file]{width:100%;max-width:100%;padding:12px;border:1px dashed #91b9d8;border-radius:12px;background:#f4faff;color:#082653}
+.upload-preview{display:flex;align-items:center;gap:10px;color:#17613b;font-size:12px;font-weight:700}
+.upload-preview img{width:64px;height:48px;object-fit:cover;border-radius:8px;border:1px solid #d6e7f4}
+body:not(.dark-mode) .admin-product-form,body:not(.dark-mode) .admin-table,
+body:not(.dark-mode) .admin-login form{color:#082653}
+body:not(.dark-mode) .admin-product-form :is(h2,label,p),
+body:not(.dark-mode) .admin-table :is(h2,b,small),
+body:not(.dark-mode) .admin-login :is(h1,p,label){color:#082653}
+body:not(.dark-mode) .admin-product-form :is(input,textarea,select),
+body:not(.dark-mode) .admin-login :is(input,textarea,select){color:#082653;background:#fff}
+body:not(.dark-mode) .admin-product-form input::placeholder,
+body:not(.dark-mode) .admin-product-form textarea::placeholder{color:#657d96;opacity:1}
+body.dark-mode .admin-product-form :is(h2,label,p),
+body.dark-mode .admin-table :is(h2,b,small),
+body.dark-mode .admin-login :is(h1,p,label){color:#082653!important}
+body.dark-mode .admin-product-form :is(input,textarea,select),
+body.dark-mode .admin-login :is(input,textarea,select){color:#082653!important;background:#fff!important}
+body.dark-mode .admin-product-form input::placeholder,
+body.dark-mode .admin-product-form textarea::placeholder{color:#657d96!important;opacity:1}
+body.dark-mode .page-hero :is(h1,p),body.dark-mode .page-hero .eyebrow,
+body.dark-mode .detail-hero :is(h1,p),body.dark-mode .detail-hero .eyebrow,
+body.dark-mode .detail-info :is(h2,h3,p,li,b),body.dark-mode .detail-cta :is(h2,p){
+  color:#082653!important;
+}
+body.dark-mode .page-hero,body.dark-mode .detail-hero,body.dark-mode .detail-info,body.dark-mode .detail-cta{
+  background:#f3f9ff!important;color:#082653!important;
+}
+body.dark-mode .page-hero em,body.dark-mode .detail-hero em,body.dark-mode .detail-info em{color:#087bb5!important}
+body.dark-mode .detail-hero .primary-btn,body.dark-mode .detail-cta .primary-btn{color:#fff!important}
+@media(max-width:650px){.product-detail-actions{display:grid;grid-template-columns:1fr;gap:10px}.product-detail-actions>*{width:100%;justify-content:center}.media-upload-field{grid-column:1/-1}}
