@@ -81,3 +81,12 @@ button,.primary-btn,.secondary-btn,.nav a,.category-filter button{min-height:44p
  .footer-main{grid-template-columns:1fr 1fr}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.before-after-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.before-after-grid figure{margin:0;position:relative}
+.before-after-grid img{display:block;width:100%;height:300px;object-fit:cover;border-radius:14px}
+.before-after-grid figcaption{font-size:12px;font-weight:800;color:#08265c;padding:9px 0}
+.reveal-on-scroll{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.reveal-on-scroll.is-visible{opacity:1;transform:translateY(0)}
+@media(max-width:650px){.before-after-grid{grid-template-columns:1fr}.before-after-grid img{height:230px}}
+@media(prefers-reduced-motion:reduce){.reveal-on-scroll{opacity:1;transform:none;transition:none}}
