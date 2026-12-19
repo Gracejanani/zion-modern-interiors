@@ -25,7 +25,7 @@ export default async function handler(req, res) {
       return json(res, 200, (rows || []).map(toClient));
     }
     if (req.method === 'POST') {
-      if (!adminAuthorized(req)) return json(res, 401, { message: 'Admin authentication required.' });
+      if (!(await adminAuthorized(req))) return json(res, 401, { message: 'Admin authentication required.' });
       const row = await dbRequest('products', { method: 'POST', body: toDatabase(req.body || {}), prefer: 'return=representation' });
       return json(res, 201, toClient(row[0]));
     }
