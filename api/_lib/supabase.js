@@ -12,7 +12,7 @@ export function json(res, status, payload) {
 
 export async function adminAuthorized(req) {
   const { url, key, publicKey } = getConfig();
-  const token = String(req.headers.authorization || '').replace(/^Bearer\\s+/i, '');
+  const token = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');
   if (!url || !key || !publicKey || !token) return false;
   try {
     const authResponse = await fetch(`${url}/auth/v1/user`, {
