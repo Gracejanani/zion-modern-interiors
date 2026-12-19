@@ -4,7 +4,7 @@ export default async function handler(req, res) {
   try {
     const id = req.query?.id;
     if (!id) return json(res, 400, { message: 'Product ID is required.' });
-    if (!adminAuthorized(req)) return json(res, 401, { message: 'Admin authentication required.' });
+    if (!(await adminAuthorized(req))) return json(res, 401, { message: 'Admin authentication required.' });
     if (req.method === 'PUT') {
       const rows = await dbRequest('products', { method: 'PATCH', query: `id=eq.${encodeURIComponent(id)}&select=*`, body: toDatabase(req.body || {}), prefer: 'return=representation' });
       if (!rows?.length) return json(res, 404, { message: 'Product not found.' });
