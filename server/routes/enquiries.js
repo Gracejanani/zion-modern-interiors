@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { supabase } from '../lib/supabase.js';
+import { supabase, adminAuthorized } from '../lib/supabase.js';
 const router = Router();
 router.post('/', async (req, res, next) => {
   try {
@@ -15,7 +15,7 @@ router.post('/', async (req, res, next) => {
 });
 router.get('/', async (req, res, next) => {
   try {
-    if (!process.env.ADMIN_API_KEY || req.header('x-admin-key') !== process.env.ADMIN_API_KEY) return res.status(401).json({ message: 'Unauthorized' });
+    if (!(await adminAuthorized(req))) return res.status(401).json({ message: 'Unauthorized' });
     const { data, error } = await supabase.from('enquiries').select('*').order('created_at', { ascending: false }).limit(200);
     if (error) throw error;
     res.json((data || []).map(row => ({ ...row, _id: row.id, createdAt: row.created_at, updatedAt: row.updated_at })));
