@@ -128,7 +128,7 @@ body.dark-mode .admin-login h2,body.dark-mode .admin-login p{color:#082653!impor
 body.dark-mode .admin-login img{filter:none!important}
 body.dark-mode .footer{background:#061b3b!important;color:#eaf5ff!important}
 body.dark-mode .footer :is(p,span,a,b,small){color:#eaf5ff!important}
-body.dark-mode .footer .brand img{filter:brightness(0) invert(1)!important}
+
 body.dark-mode .cookie-banner,body.dark-mode .search-panel,body.dark-mode .confirm-modal{
   background:#fff!important;color:#082653!important;border:1px solid #d4e6f4!important;
 }
