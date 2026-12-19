@@ -10,6 +10,8 @@ create table if not exists public.products (
   description text not null,
   image text not null default '',
   video_url text not null default '',
+  before_image text not null default '',
+  after_image text not null default '',
   gallery text[] not null default '{}',
   features text[] not null default '{}',
   specifications jsonb not null default '{}'::jsonb,
@@ -19,6 +21,8 @@ create table if not exists public.products (
   updated_at timestamptz not null default now()
 );
 alter table public.products add column if not exists video_url text not null default '';
+alter table public.products add column if not exists before_image text not null default '';
+alter table public.products add column if not exists after_image text not null default '';
 alter table public.products enable row level security;
 create index if not exists products_category_idx on public.products(category);
 create index if not exists products_featured_created_idx on public.products(featured desc, created_at desc);
