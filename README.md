@@ -1,35 +1,81 @@
 # ZION Modern Interiors
 
-Multi-page interior design and product catalogue for ZION, built with React + Vite, Node.js + Express and MongoDB.
+**Tagline:** Modern Living, Timeless Style  
+**Brand colour:** Navy `#08265c`
 
-## Features
-- Gradient navy / royal-blue / cyan brand theme and enlarged ZION logo.
-- Home, product catalogue, product details and admin pages.
-- AIS-style uPVC and aluminium doors/windows, glass solutions, shower enclosures and facade families, plus ZION modular kitchens, wardrobes, TV units, pooja-room and bathroom-door services.
-- MongoDB product and enquiry storage.
-- Admin product create, edit and delete; protected enquiry listing.
+A responsive React + Vite website with a Supabase-backed API, email/password administrator access, project portfolio, product catalogue and enquiry management.
 
-## Run locally
-Requirements: Node.js 18+ and MongoDB.
-1. Backend: `cd server`, copy `.env.example` to `.env`, set `MONGODB_URI`, a long private `ADMIN_API_KEY`, and `CLIENT_ORIGIN=http://localhost:5173`; run `npm install` and `npm run dev`.
-2. Frontend: `cd client`, run `npm install` and `npm run dev`.
-3. Open `http://localhost:5173`; admin page is `http://localhost:5173/admin`.
+## Pages
+- `/` — Home, services, process, featured work, why ZION, testimonials placeholders, FAQ and contact enquiry form.
+- `/services` — Residential, commercial, modular kitchen, wardrobe, space planning and 3D design services.
+- `/portfolio` — Category filters, project cards and image lightbox.
+- `/portfolio/:slug` — Project details, optional before/after imagery and video.
+- `/products` and `/products/:slug` — Product catalogue and details.
+- `/privacy` — Privacy information.
+- `/admin` — Supabase Auth email/password login, portfolio/product CRUD, media upload and enquiry management.
+- Unknown routes show a custom 404 page.
 
-The first catalogue request seeds the initial catalogue into MongoDB if the products collection is empty.
+## Stack
+- Frontend: React 18, Vite, React Router, Lucide icons.
+- Authentication and database: Supabase Auth + PostgreSQL.
+- Media: Supabase Storage bucket `zion-media`.
+- API: Vercel serverless functions under `/api`; local development can use the Express API in `server/`.
+- Analytics: Vercel Analytics.
 
-## Production deployment
-Deploy the React client and Express API as separate services. Set frontend variable `VITE_API_URL` to the deployed API base URL (for example `https://your-api.example.com/api`). Set API `CLIENT_ORIGIN` to the deployed frontend URL, and configure `MONGODB_URI` and `ADMIN_API_KEY` only in backend environment settings. Do not put the admin key in frontend build variables.
+## Supabase setup
+1. Open the Supabase SQL Editor and run all of `supabase/schema.sql`.
+2. In Supabase Authentication, create the administrator user with the intended email and password.
+3. Copy that user's UUID from Authentication > Users.
+4. Add only that UUID to the allowlist:
+   ```sql
+   insert into public.admin_users (user_id)
+   values ('PASTE_AUTH_USER_UUID')
+   on conflict (user_id) do nothing;
+   ```
+5. The SQL creates the public `zion-media` bucket and admin-only upload/update/delete policies. Public visitors can view uploaded media.
+6. Never expose `SUPABASE_SECRET_KEY` in frontend variables or source control.
 
-The admin panel asks for the backend `ADMIN_API_KEY`; it is kept in the current browser session and sent in a request header. Use HTTPS and a strong unique secret. For larger production use, replace the shared admin key with individual authenticated admin accounts and role-based access.
+## Environment variables
 
-## API
-- `GET /api/health`
-- `GET /api/projects` (optional `?category=...`)
-- `POST /api/projects` (admin key required)
-- `PUT /api/projects/:id` (admin key required)
-- `DELETE /api/projects/:id` (admin key required)
-- `POST /api/enquiries`
-- `GET /api/enquiries` (admin key required)
+### Frontend build (Vercel project)
+```env
+VITE_SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+VITE_API_URL=/api
+```
 
-## Product content and imagery
-Product family names and category structure are based on publicly listed AIS Windows product families. Descriptions are independently paraphrased summaries, not copied page text. Product images currently use illustrative stock-image URLs; replace them with ZION-owned, licensed, or supplier-authorised product photos before publishing. AIS is a separate brand and this website is not an AIS-owned or AIS-endorsed website.
+### Vercel serverless API
+```env
+SUPABASE_URL=https://YOUR_PROJECT_REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_REPLACE_ME
+SUPABASE_SECRET_KEY=YOUR_SERVER_ONLY_SECRET_KEY
+```
+
+### Local Express API
+Set the same three server variables in `server/.env`, then run:
+```bash
+cd server
+npm install
+npm run dev
+```
+In another terminal:
+```bash
+cd client
+npm install
+npm run dev
+```
+Open `http://localhost:5173`. The Vite development server proxies `/api` to the local Express server on port 5000.
+
+## Deployment
+The root `vercel.json` builds the React client and serves API functions from `api/`. Add the frontend and server environment variables above to the Vercel project, then redeploy. The API verifies the Supabase Auth access token and checks membership in `public.admin_users` for every protected admin operation.
+
+## Business content still required
+Replace the `TODO_*` values in `client/src/App.jsx` with verified information:
+- `TODO_PHONE`, `TODO_WHATSAPP`, `TODO_EMAIL`
+- `TODO_BUSINESS_ADDRESS`, `TODO_BUSINESS_HOURS`, `TODO_GOOGLE_MAPS_EMBED_URL`
+- `TODO_INSTAGRAM_URL`, `TODO_FACEBOOK_URL`
+
+Also supply ZION-owned/licensed project photographs, real before/after pairs, genuine customer testimonials, service area and the correct contact details. Current Unsplash images are illustrative design references and must not be presented as completed ZION projects. Testimonials are visibly marked placeholders.
+
+## Quality checks
+Run `npm run build --prefix client`. The repository currently uses Vite; no TypeScript type-check script exists. Run the configured lint script only after one is added. Lighthouse and WCAG checks must be run against a deployed preview with the real media/content and final business details; do not treat target scores as measured results.
