@@ -20,7 +20,7 @@ export default async function handler(req, res) {
       return json(res, 201, { message: 'Thank you. Your enquiry has been received.', id: rows[0]?.id });
     }
     if (req.method === 'GET') {
-      if (!adminAuthorized(req)) return json(res, 401, { message: 'Admin authentication required.' });
+      if (!(await adminAuthorized(req))) return json(res, 401, { message: 'Admin authentication required.' });
       const rows = await dbRequest('enquiries', { query: 'select=*&order=created_at.desc&limit=200' });
       return json(res, 200, (rows || []).map(row => ({ ...row, _id: row.id, createdAt: row.created_at, updatedAt: row.updated_at })));
     }
