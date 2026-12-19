@@ -83,7 +83,7 @@ export function toDatabase(body) {
     gallery: Array.isArray(body.gallery) ? body.gallery : [],
     features: Array.isArray(body.features) ? body.features : [],
     specifications: body.specifications && typeof body.specifications === 'object' ? body.specifications : {},
-    source_url: String(body.sourceUrl || 'https://www.aiswindows.com/solutions'),
+    source_url: String(body.sourceUrl || ''),
     featured: Boolean(body.featured),
     updated_at: new Date().toISOString()
   };
