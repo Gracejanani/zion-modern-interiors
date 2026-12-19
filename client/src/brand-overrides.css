@@ -46,3 +46,5 @@ body.dark-mode .admin-login,body.dark-mode .admin-card{background:#0b2344!import
  .cookie-banner{left:12px!important;right:12px!important;bottom:12px!important;flex-wrap:wrap}
 }
 @media(min-width:761px) and (max-width:1050px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+body.dark-mode .admin-login img,body.dark-mode .admin-side .brand img,body.dark-mode .admin-sidebar img{filter:brightness(0) invert(1)!important;object-fit:contain}
