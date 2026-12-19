@@ -48,3 +48,207 @@ body.dark-mode .admin-login,body.dark-mode .admin-card{background:#0b2344!import
 @media(min-width:761px) and (max-width:1050px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 
 body.dark-mode .admin-login img,body.dark-mode .admin-side .brand img,body.dark-mode .admin-sidebar img{filter:brightness(0) invert(1)!important;object-fit:contain}
+
+
+/* =========================================================
+   ZION accessibility theme: the "dark mode" toggle uses a
+   soft white / ice-blue palette rather than near-black pages.
+   Keep navy/royal blue only for intentional brand banners.
+   ========================================================= */
+body.dark-mode{
+  --ink:#082653!important;--muted:#526b88!important;--pale:#eaf5ff!important;
+  --line:#d5e6f4!important;--navy:#08265c!important;
+  background:#f3f9ff!important;color:#082653!important;
+  color-scheme:light;
+}
+body.dark-mode :is(h1,h2,h3,h4,h5,h6,p,span,small,label,li,a,b,strong,em,blockquote,summary,figcaption){
+  color:inherit;
+}
+body.dark-mode :is(.site-header,.nav,.section,.intro,.services-section,.catalogue,.product-listing,.faq-section,.testimonial-section,.process-section,.detail-hero,.detail-info,.not-found,.admin-wrap,.admin-main){
+  background-color:#f3f9ff!important;color:#082653!important;
+}
+body.dark-mode .site-header{
+  background:linear-gradient(110deg,#fff,#edf7ff)!important;
+  border-bottom:1px solid #d9eaf7;box-shadow:0 8px 24px #0826530d;
+}
+body.dark-mode .site-header .brand img{filter:none!important}
+body.dark-mode .nav{background:transparent!important;color:#082653!important}
+body.dark-mode .nav a,body.dark-mode .header-actions .icon-action{color:#082653!important}
+body.dark-mode .topbar{background:#e5f3ff!important;color:#315477!important}
+body.dark-mode .topbar span{color:#315477!important}
+body.dark-mode .section h2,body.dark-mode .intro h2,body.dark-mode .page-hero h1,
+body.dark-mode .section h3,body.dark-mode .detail-info h3,body.dark-mode .faq-section h2{
+  color:#082653!important;
+}
+body.dark-mode :is(.intro-copy>p,.service-card p,.process-grid p,.portfolio-card p,.product-meta p,
+  .why-grid p,.faq-list p,.detail-info p,.detail-info li,.not-found p,.privacy-copy p){
+  color:#526b88!important;
+}
+body.dark-mode :is(.service-card,.process-grid article,.testimonial-grid article,.portfolio-card,
+  .product-card,.why-grid article,.enquiry-form,.faq-list,.admin-product-form,.admin-table,.admin-login form){
+  background:#fff!important;color:#082653!important;border:1px solid #d9e9f6!important;
+  box-shadow:0 10px 28px #0826530b!important;
+}
+body.dark-mode .service-icon{background:#e5f4ff!important;color:#0878b9!important}
+body.dark-mode .service-card h3,body.dark-mode .process-grid h3,
+body.dark-mode .portfolio-card h3,body.dark-mode .product-meta h3{color:#082653!important}
+body.dark-mode .process-section{background:#eaf6ff!important}
+body.dark-mode .process-section h2,body.dark-mode .process-section h3{color:#082653!important}
+body.dark-mode .testimonial-section{background:linear-gradient(115deg,#eaf6ff,#d9efff)!important}
+body.dark-mode .testimonial-section h2,body.dark-mode .testimonial-grid p,
+body.dark-mode .testimonial-grid b,body.dark-mode .testimonial-grid small{color:#082653!important}
+body.dark-mode .testimonial-grid article{background:#fff!important;border-color:#d3e6f5!important}
+body.dark-mode .faq-section{background:#f1f8fe!important}
+body.dark-mode .faq-list summary,body.dark-mode .faq-list p{color:#082653!important}
+body.dark-mode .contact-band,body.dark-mode .business-card-section{
+  background:linear-gradient(115deg,#e7f5ff,#d5efff 65%,#c4eaff)!important;
+  color:#082653!important;
+}
+body.dark-mode .contact-band h2,body.dark-mode .business-card-copy h2,
+body.dark-mode .contact-band>div>p,body.dark-mode .business-card-copy>p,
+body.dark-mode .business-card-copy li{color:#082653!important}
+body.dark-mode .contact-band .eyebrow,body.dark-mode .business-card-copy .eyebrow{color:#087bb5!important}
+body.dark-mode .enquiry-form h3{color:#082653!important}
+body.dark-mode .fields label{color:#385574!important}
+body.dark-mode :is(input,textarea,select,.search,.fields input,.fields textarea,.fields select){
+  background:#f8fcff!important;color:#082653!important;border:1px solid #cbdfee!important;
+}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#7188a2!important}
+body.dark-mode .category-filter button{background:#fff!important;color:#315477!important;border-color:#d1e4f2!important}
+body.dark-mode .category-filter button.active{background:#075c9d!important;color:#fff!important}
+body.dark-mode .admin-side{background:#08265c!important;color:#fff!important}
+body.dark-mode .admin-side :is(button,p){color:#fff!important}
+body.dark-mode .admin-main{background:#f2f8fe!important}
+body.dark-mode .admin-title h1{color:#082653!important}
+body.dark-mode .admin-row,body.dark-mode .faq-list details{border-color:#d9e8f4!important}
+body.dark-mode .admin-row b,body.dark-mode .admin-row small,
+body.dark-mode .enquiry-row span,body.dark-mode .enquiry-row p{color:#526b88!important}
+body.dark-mode .admin-login{background:linear-gradient(120deg,#eaf6ff,#cfeaff)!important}
+body.dark-mode .admin-login h2,body.dark-mode .admin-login p{color:#082653!important}
+body.dark-mode .admin-login img{filter:none!important}
+body.dark-mode .footer{background:#061b3b!important;color:#eaf5ff!important}
+body.dark-mode .footer :is(p,span,a,b,small){color:#eaf5ff!important}
+body.dark-mode .footer .brand img{filter:brightness(0) invert(1)!important}
+body.dark-mode .cookie-banner,body.dark-mode .search-panel,body.dark-mode .confirm-modal{
+  background:#fff!important;color:#082653!important;border:1px solid #d4e6f4!important;
+}
+body.dark-mode .cookie-banner :is(b,p),body.dark-mode .search-panel :is(b,p,a),
+body.dark-mode .confirm-modal :is(h3,p){color:#082653!important}
+body.dark-mode .icon-action,body.dark-mode .floating-theme{
+  background:#e5f4ff!important;color:#082653!important;border:1px solid #c8e2f3!important;
+}
+body.dark-mode .mobile-contact-bar{background:#fff!important;border:1px solid #cfe3f2!important;box-shadow:0 12px 32px #08265320!important}
+body.dark-mode .mobile-contact-bar a:first-child{background:#e8f5ff!important;color:#082653!important}
+body.dark-mode .mobile-contact-bar a:nth-child(2){background:linear-gradient(110deg,#0878bd,#16b7df)!important;color:#fff!important}
+body.dark-mode .mobile-contact-bar a:last-child{background:#e8f5ff!important;color:#082653!important}
+body.dark-mode .success{background:#e8f8ef!important;color:#17613b!important}
+body.dark-mode .form-error{background:#fff0f0!important;color:#a52c36!important}
+
+/* Mobile refinement: readable, compact, thumb-friendly at 320–650px */
+@media(max-width:650px){
+  .topbar{height:26px!important;padding:0 16px!important;font-size:8px!important}
+  .topbar span:nth-child(2){display:none}
+  .site-header{height:68px!important;min-height:68px!important;padding:8px 16px!important;gap:8px!important}
+  .brand img{width:148px!important;max-width:148px!important;max-height:48px!important}
+  .header-actions{gap:6px!important;margin-left:auto!important;margin-right:2px!important}
+  .header-actions .icon-action{width:36px!important;height:36px!important}
+  .menu-btn{width:42px;height:42px;display:grid!important;place-items:center;border-radius:50%;background:#eaf5ff!important;color:#08265c!important}
+  .nav,.nav.nav-open{top:68px!important;left:12px!important;right:12px!important;padding:14px!important;
+    background:#fff!important;border:1px solid #d7e8f5!important;border-radius:16px!important;
+    box-shadow:0 16px 40px #08265320!important;gap:4px!important}
+  .nav.nav-open a{color:#082653!important;font-size:15px!important;padding:12px 10px!important;min-height:46px}
+  .hero{height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important;
+    padding:0 0 28px!important;background:#06275d!important}
+  .hero>img{position:relative!important;inset:auto!important;order:0!important;width:100%!important;
+    height:255px!important;min-height:255px!important;object-fit:cover!important;border-radius:0 0 22px 22px!important}
+  .hero-overlay{inset:0!important;background:linear-gradient(180deg,transparent 0%,#031b43 255px,#031b43 100%)!important}
+  .hero-content{position:relative!important;inset:auto!important;order:1!important;width:auto!important;
+    max-width:none!important;padding:25px 22px 8px!important}
+  .hero .eyebrow{font-size:9px!important;letter-spacing:.13em!important;margin-bottom:12px!important}
+  .hero h1{font-size:clamp(36px,10.2vw,48px)!important;line-height:1.04!important;letter-spacing:-.045em!important}
+  .hero-content>p{font-size:14px!important;line-height:1.65!important;margin:14px 0 18px!important}
+  .hero-actions{width:100%!important;max-width:340px!important;flex-direction:column!important;gap:10px!important}
+  .hero-actions>*{width:100%!important;min-height:48px!important}
+  .hero-note{position:relative!important;inset:auto!important;order:2!important;padding:16px 22px 0!important;
+    font-size:8px!important;gap:10px!important}
+  .service-shortcuts{width:calc(100% - 28px)!important;margin:-10px auto 0!important;
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;min-height:0!important;border-radius:16px!important}
+  .service-shortcuts a{justify-content:flex-start!important;gap:10px!important;padding:13px 12px!important;
+    min-height:64px!important;font-size:11px!important;border-bottom:1px solid #dceaf5!important}
+  .service-shortcuts a:nth-child(2){border-right:0!important}
+  .service-shortcuts a:nth-child(3),.service-shortcuts a:nth-child(4){border-bottom:0!important}
+  .service-shortcuts svg{width:25px!important;height:25px!important}
+  .section{padding:48px 20px!important}
+  .intro{grid-template-columns:1fr!important;gap:24px!important;padding-top:48px!important;padding-bottom:42px!important}
+  .intro-visual img{height:230px!important}
+  .section h2,.intro h2,.business-card-copy h2,.contact-band h2{font-size:clamp(29px,8vw,38px)!important;line-height:1.1!important}
+  .intro-copy>p{font-size:14px!important;line-height:1.7!important}
+  .intro-stats{gap:7px!important}
+  .intro-stats b{font-size:15px!important}
+  .intro-stats small{font-size:10px!important}
+  .service-grid,.portfolio-grid,.product-grid,.testimonial-grid,.process-grid,.why-grid{
+    grid-template-columns:1fr!important;gap:14px!important
+  }
+  .service-card{min-height:0!important;padding:20px!important}
+  .portfolio-image img,.product-image{height:225px!important}
+  .portfolio-card>div,.product-meta{padding:16px!important}
+  .process-grid article{padding:19px!important}
+  .business-card-section{margin:0!important;display:flex!important;flex-direction:column!important}
+  .business-card-section>img{height:230px!important;min-height:230px!important;width:100%!important;order:0}
+  .business-card-copy{padding:38px 22px!important;order:1}
+  .testimonial-grid article{padding:20px!important}
+  .page-hero{padding:55px 22px 58px!important}
+  .page-hero h1{font-size:clamp(36px,10vw,48px)!important;line-height:1.05!important}
+  .page-hero p{font-size:14px!important;line-height:1.65!important}
+  .filters{gap:12px!important}
+  .category-filter{gap:7px!important}
+  .category-filter button{font-size:11px!important;padding:9px 12px!important}
+  .search{width:100%!important;min-height:46px!important;font-size:16px!important}
+  .detail-hero{grid-template-columns:1fr!important}
+  .detail-hero>img{height:245px!important;min-height:245px!important}
+  .detail-hero>div{padding:35px 22px!important}
+  .detail-hero h1{font-size:36px!important}
+  .detail-info{grid-template-columns:1fr!important;gap:24px!important}
+  .before-after-grid{grid-template-columns:1fr!important}
+  .before-after-grid img{height:220px!important}
+  .contact-band{grid-template-columns:1fr!important;padding:48px 20px!important;gap:24px!important}
+  .enquiry-form{padding:20px!important}
+  .fields{grid-template-columns:1fr!important;gap:13px!important}
+  .fields .wide{grid-column:auto!important}
+  .fields input,.fields textarea,.fields select{font-size:16px!important;min-height:46px!important}
+  .footer{padding:38px 22px 90px!important}
+  .footer-main{grid-template-columns:1fr 1fr!important;gap:24px 16px!important}
+  .footer-main>div:first-child{grid-column:1/-1!important}
+  .footer .brand img{width:180px!important}
+  .copyright{font-size:10px!important}
+  .mobile-contact-bar{left:10px!important;right:10px!important;bottom:10px!important;padding:6px!important;gap:6px!important}
+  .mobile-contact-bar a{min-height:46px!important;font-size:10px!important}
+  body{padding-bottom:76px!important}
+  .cookie-banner{left:10px!important;right:10px!important;bottom:84px!important;max-width:none!important}
+  .admin-wrap{display:block!important}
+  .admin-side{position:sticky!important;top:0!important;z-index:30!important;padding:10px 12px!important;
+    display:flex!important;flex-direction:row!important;align-items:center!important;gap:6px!important}
+  .admin-side .brand{width:100%!important}
+  .admin-side .brand img{width:150px!important}
+  .admin-side button{font-size:10px!important;padding:8px!important;min-height:40px!important}
+  .admin-main{padding:22px 14px 90px!important}
+  .admin-title{align-items:flex-start!important;gap:10px!important;flex-wrap:wrap!important}
+  .admin-title h1{font-size:22px!important}
+  .admin-row{gap:9px!important;flex-wrap:wrap!important}
+  .admin-row>div{min-width:120px!important}
+}
+@media(min-width:651px) and (max-width:900px){
+  .hero-content{left:5%!important;max-width:54%!important}
+  .hero h1{font-size:clamp(42px,6vw,56px)!important}
+  .section{padding:64px 5%!important}
+  .service-grid,.portfolio-grid,.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:360px){
+  .brand img{width:126px!important}
+  .hero h1{font-size:35px!important}
+  .hero-content{padding-inline:18px!important}
+  .section{padding-inline:16px!important}
+  .service-shortcuts{width:calc(100% - 20px)!important}
+  .service-shortcuts a{padding:11px 9px!important;font-size:10px!important}
+  .mobile-contact-bar a{font-size:9px!important;padding:5px!important}
+}
